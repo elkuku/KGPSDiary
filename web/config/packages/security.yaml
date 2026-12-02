@@ -35,7 +35,8 @@ security:
                 check_path: login
 
             logout:
-                path: /logout
+                path: app_logout
+                enable_csrf: true
 
             remember_me:
                 always_remember_me: true

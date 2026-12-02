@@ -33,6 +33,10 @@ class ControllerAccessTest extends ControllerBaseTest
             'app_login' => [
                 'statusCodes' => ['GET' => 200],
             ],
+            // The logout listener checks the CSRF token before anything else.
+            'app_logout' => [
+                'statusCodes' => ['POST' => 403],
+            ],
             'api_photo_file' => [
                 'statusCodes' => ['GET' => 401],
             ],

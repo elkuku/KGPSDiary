@@ -132,8 +132,8 @@ class WaypointControllerTest extends WebTestCase
         self::assertInputValueSame('waypoint[longitude]', '-78.455800');
         self::assertInputValueSame('waypoint[visitedAt]', new \DateTimeImmutable('today')->format('Y-m-d'));
         // Only the user's own tags to choose from
-        self::assertSelectorTextContains('form', 'Ecuador');
-        self::assertSelectorTextNotContains('form', 'Not mine');
+        self::assertSelectorTextContains('main form', 'Ecuador');
+        self::assertSelectorTextNotContains('main form', 'Not mine');
 
         $form = $crawler->selectButton('Save')->form([
             'waypoint[title]' => 'Mitad del Mundo',
