@@ -34,3 +34,7 @@ phpstan.neon
 ###< php-cs-fixer/shim ###
 
 /docs/
+
+# jawira/doctrine-diagram-bundle default output (without --filename)
+/er.*
+/class.*
