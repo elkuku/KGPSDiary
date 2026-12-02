@@ -28,9 +28,9 @@ return [
     'app' => ['path' => './assets/app.js', 'entrypoint' => true],
     '@symfony/stimulus-bundle' => ['path' => '@symfony/stimulus-bundle/loader.js'],
     '@hotwired/stimulus' => ['version' => '3.2.2'],
-    'bootstrap/dist/css/bootstrap.min.css' => ['version' => '5.3.8', 'type' => 'css'],
-    'bootstrap' => ['version' => '5.3.8'],
+    'bootstrap/dist/css/bootstrap.min.css' => ['version' => '5.3.9', 'type' => 'css'],
+    'bootstrap' => ['version' => '5.3.9'],
     '@popperjs/core' => ['version' => '2.11.8'],
-    'mapbox-gl' => ['version' => '3.34.2'],
-    'mapbox-gl/dist/mapbox-gl.min.css' => ['version' => '3.34.2', 'type' => 'css'],
+    'mapbox-gl' => ['version' => '3.35.2'],
+    'mapbox-gl/dist/mapbox-gl.min.css' => ['version' => '3.35.2', 'type' => 'css'],
 ];
