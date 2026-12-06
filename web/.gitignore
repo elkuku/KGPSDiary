@@ -38,3 +38,6 @@ phpstan.neon
 # jawira/doctrine-diagram-bundle default output (without --filename)
 /er.*
 /class.*
+
+# The deployed commit, written by bin/deploy
+/sha.txt
