@@ -16,7 +16,7 @@
         "doctrine/doctrine-migrations-bundle": "^4.0",
         "doctrine/orm": "^3",
         "elkuku/kuku-sf-system-tools-bundle": "^1.7",
-        "elkuku/symfony-utils": "^0.8",
+        "elkuku/symfony-utils": "^0.9",
         "google/apiclient": "^2.15",
         "php-cs-fixer/shim": "^3.88",
         "symfony/apache-pack": "^1.0",
