@@ -1,7 +1,5 @@
 <?php
 
-declare(strict_types=1);
-
 /**
  * Returns the importmap for this application.
  *
@@ -32,6 +30,6 @@ return [
     'app' => ['path' => './assets/app.js', 'entrypoint' => true],
     'bootstrap' => ['version' => '5.3.9'],
     'bootstrap/dist/css/bootstrap.min.css' => ['version' => '5.3.9', 'type' => 'css'],
-    'mapbox-gl' => ['version' => '3.36.0'],
-    'mapbox-gl/dist/mapbox-gl.min.css' => ['version' => '3.36.0', 'type' => 'css'],
+    'mapbox-gl' => ['version' => '3.36.1'],
+    'mapbox-gl/dist/mapbox-gl.min.css' => ['version' => '3.36.1', 'type' => 'css'],
 ];
