@@ -151,8 +151,9 @@ class Waypoint implements OwnedInterface
     {
         $this->tags = new ArrayCollection();
         $this->photos = new ArrayCollection();
-        $this->createdAt = new \DateTimeImmutable();
-        $this->updatedAt = $this->createdAt;
+        $now = new \DateTimeImmutable();
+        $this->createdAt = $now;
+        $this->updatedAt = $now;
     }
 
     #[ORM\PreUpdate]

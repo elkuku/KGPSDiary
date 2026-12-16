@@ -97,9 +97,10 @@ class Track implements OwnedInterface
 
     public function __construct()
     {
-        $this->createdAt = new \DateTimeImmutable();
-        $this->startedAt = $this->createdAt;
-        $this->endedAt = $this->createdAt;
+        $now = new \DateTimeImmutable();
+        $this->createdAt = $now;
+        $this->startedAt = $now;
+        $this->endedAt = $now;
     }
 
     #[Assert\Callback(groups: [self::CREATE])]

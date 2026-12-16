@@ -1,6 +1,8 @@
 includes:
 	- phpstan-baseline.neon
-	- vendor/tomasvotruba/cognitive-complexity/config/extension.neon
+	- vendor/symplify/phpstan-rules/config/phpstan-extensions.neon
+	- vendor/symplify/phpstan-rules/config/services/services.neon
+	- vendor/symplify/phpstan-rules/config/code-complexity-rules.neon
 	- vendor/phpstan/phpstan-phpunit/extension.neon
 	- vendor/phpstan/phpstan-doctrine/extension.neon
 parameters:
@@ -13,6 +15,3 @@ parameters:
         - tests/
     excludePaths:
         - src/Kernel.php
-    cognitive_complexity:
-        class: 50
-        function: 8
