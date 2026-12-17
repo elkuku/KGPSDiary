@@ -21,7 +21,7 @@ Create a keystore outside the repository and keep it, and its password, safe: ev
 app must be signed with the same key.
 
 ```shell
-keytool -genkeypair -v -keystore ~/kgpsdiary-release.jks -alias kgpsdiary \
+keytool -genkeypair -v -keystore ~/megasync/android-keys/kgpsdiary-release.jks -alias kgpsdiary \
   -keyalg RSA -keysize 4096 -validity 10000
 ```
 
@@ -34,7 +34,7 @@ with the package `org.elkuku.kgpsdiary` and the release key's SHA-1 (see
 [Google Sign-In setup](google-sign-in.md)):
 
 ```shell
-keytool -list -v -keystore ~/kgpsdiary-release.jks -alias kgpsdiary
+keytool -list -v -keystore ~/megasync/android-keys/kgpsdiary-release.jks -alias kgpsdiary
 ```
 
 ### Repository secrets
@@ -43,7 +43,7 @@ Settings → Secrets and variables → Actions:
 
 | Secret | Value |
 |---|---|
-| `RELEASE_KEYSTORE_BASE64` | `base64 -w0 ~/kgpsdiary-release.jks` |
+| `RELEASE_KEYSTORE_BASE64` | `base64 -w0 ~/megasync/android-keys/kgpsdiary-release.jks` |
 | `RELEASE_KEYSTORE_PASSWORD` | the keystore's password |
 | `RELEASE_KEY_ALIAS` | `kgpsdiary` |
 | `GOOGLE_SERVER_CLIENT_ID` | the **Web** client ID (as `OAUTH_GOOGLE_ID` on the server) |
