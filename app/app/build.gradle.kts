@@ -17,7 +17,11 @@ fun localProperty(name: String, default: String = ""): String =
 
 android {
     namespace = "org.elkuku.kgpsdiary"
-    compileSdk = 37
+    compileSdk {
+        version = release(37) {
+            minorApiLevel = 2
+        }
+    }
 
     defaultConfig {
         applicationId = "org.elkuku.kgpsdiary"
@@ -77,6 +81,14 @@ android {
 
     testOptions {
         unitTests.isReturnDefaultValues = true
+    }
+}
+
+// Hilt 2.61 only reads Kotlin metadata up to 2.4, so its annotation processor gets the reader of
+// our Kotlin version. Remove this once Hilt supports Kotlin 2.5 itself.
+configurations.configureEach {
+    if (name.startsWith("hiltAnnotationProcessor")) {
+        resolutionStrategy.force(libs.kotlin.metadata.jvm)
     }
 }
 
