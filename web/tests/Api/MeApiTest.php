@@ -26,8 +26,8 @@ class MeApiTest extends WebTestCase
 
     protected function tearDown(): void
     {
-        $this->entityManager()->createQuery("DELETE FROM App\\Entity\\User u WHERE u.identifier LIKE '%@example.com'")->execute();
-        $this->entityManager()->createQuery('UPDATE App\Entity\User u SET u.googleId = NULL')->execute();
+        $this->entityManager()->createQuery('DELETE FROM '.User::class." u WHERE u.identifier LIKE '%@example.com'")->execute();
+        $this->entityManager()->createQuery('UPDATE '.User::class.' u SET u.googleId = NULL')->execute();
 
         parent::tearDown();
     }

@@ -4,6 +4,7 @@ declare(strict_types=1);
 
 namespace App\Tests\Api;
 
+use App\Entity\User;
 use App\Security\FakeGoogleIdTokenVerifier;
 use Doctrine\ORM\EntityManagerInterface;
 use Symfony\Bundle\FrameworkBundle\KernelBrowser;
@@ -33,7 +34,7 @@ abstract class ApiTestCase extends WebTestCase
         self::assertIsString($photoDirectory);
         new Filesystem()->remove($photoDirectory);
 
-        $this->entityManager()->createQuery('UPDATE App\Entity\User u SET u.googleId = NULL')->execute();
+        $this->entityManager()->createQuery('UPDATE '.User::class.' u SET u.googleId = NULL')->execute();
 
         parent::tearDown();
     }

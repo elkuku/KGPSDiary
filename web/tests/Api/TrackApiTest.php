@@ -4,6 +4,7 @@ declare(strict_types=1);
 
 namespace App\Tests\Api;
 
+use App\Entity\Track;
 use PHPUnit\Framework\Attributes\DataProvider;
 
 class TrackApiTest extends ApiTestCase
@@ -17,7 +18,7 @@ class TrackApiTest extends ApiTestCase
 
     protected function tearDown(): void
     {
-        $this->entityManager()->createQuery('DELETE FROM App\Entity\Track')->execute();
+        $this->entityManager()->createQuery('DELETE FROM '.Track::class)->execute();
 
         parent::tearDown();
     }

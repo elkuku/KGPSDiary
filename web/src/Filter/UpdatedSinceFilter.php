@@ -28,8 +28,8 @@ final class UpdatedSinceFilter implements FilterInterface
 
         try {
             $since = new \DateTimeImmutable($value);
-        } catch (\Exception) {
-            throw new InvalidArgumentException('updatedSince must be a date and time like 2026-11-10T12:00:00Z.');
+        } catch (\Exception $e) {
+            throw new InvalidArgumentException('updatedSince must be a date and time like 2026-11-10T12:00:00Z.', previous: $e);
         }
 
         $alias = $queryBuilder->getRootAliases()[0];
