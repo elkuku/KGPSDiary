@@ -6,6 +6,7 @@ namespace App\Tests\Api;
 
 use App\Entity\User;
 use App\Security\FakeGoogleIdTokenVerifier;
+use App\Tests\JsonAccess;
 use Doctrine\ORM\EntityManagerInterface;
 use Symfony\Bundle\FrameworkBundle\KernelBrowser;
 use Symfony\Bundle\FrameworkBundle\Test\WebTestCase;
@@ -16,6 +17,8 @@ use Symfony\Component\Filesystem\Filesystem;
  */
 abstract class ApiTestCase extends WebTestCase
 {
+    use JsonAccess;
+
     protected KernelBrowser $client;
 
     protected function setUp(): void
@@ -66,8 +69,10 @@ abstract class ApiTestCase extends WebTestCase
         $json = \json_decode($content, true, flags: \JSON_THROW_ON_ERROR);
         self::assertIsArray($json);
 
-        /* @var array<string, mixed> $json */
-        return $json;
+        /** @var array<string, mixed> $answer */
+        $answer = $json;
+
+        return $answer;
     }
 
     /**
@@ -108,7 +113,7 @@ abstract class ApiTestCase extends WebTestCase
      */
     protected static function titles(array $json): array
     {
-        return \array_map(static fn (array $member): string => (string) ($member['title'] ?? $member['name'] ?? ''), self::members($json));
+        return \array_map(static fn (array $member): string => self::textAt($member, isset($member['title']) ? 'title' : 'name'), self::members($json));
     }
 
     protected function entityManager(): EntityManagerInterface

@@ -6,7 +6,6 @@ use App\Entity\User;
 use App\Enum\UserRole;
 use App\Repository\UserRepository;
 use Doctrine\Bundle\DoctrineBundle\Registry;
-use Doctrine\ORM\EntityRepository;
 use Doctrine\Persistence\ObjectManager;
 use Symfony\Bundle\FrameworkBundle\KernelBrowser;
 use Symfony\Bundle\FrameworkBundle\Test\WebTestCase;
@@ -17,10 +16,7 @@ final class UserControllerTest extends WebTestCase
 
     private ObjectManager $manager;
 
-    /**
-     * @var EntityRepository<UserRepository>
-     */
-    private EntityRepository $userRepository;
+    private UserRepository $userRepository;
 
     private string $path = '/user/';
 
@@ -34,16 +30,10 @@ final class UserControllerTest extends WebTestCase
         $doctrine = self::getContainer()->get('doctrine');
         $this->manager = $doctrine->getManager();
 
-        /**
-         * @var EntityRepository<UserRepository> $repository
-         */
-        $repository = $this->manager->getRepository(User::class);
-        $this->userRepository = $repository;
+        $this->userRepository = $this->manager->getRepository(User::class);
 
-        /**
-         * @var User $user
-         */
         $user = $this->userRepository->findOneBy(['identifier' => 'admin']);
+        self::assertNotNull($user);
         $this->client->loginUser($user);
         $this->client->followRedirects();
     }
@@ -114,10 +104,8 @@ final class UserControllerTest extends WebTestCase
         self::assertResponseStatusCodeSame(200);
         self::assertPageTitleContains('User');
 
-        /**
-         * @var User $fixture
-         */
         $fixture = $this->userRepository->findOneBy(['id' => $id]);
+        self::assertNotNull($fixture);
 
         self::assertSame('Something New', $fixture->getIdentifier());
         self::assertContains('ROLE_ADMIN', $fixture->getRoles());

@@ -30,7 +30,7 @@ class CategoryTagApiTest extends ApiTestCase
     {
         $json = $this->api('POST', '/api/categories', ['name' => 'Hikes', 'icon' => 'hiking']);
         self::assertResponseStatusCodeSame(422);
-        self::assertSame('icon', $json['violations'][0]['propertyPath'] ?? null);
+        self::assertSame('icon', self::at($json, 'violations', 0, 'propertyPath'));
 
         $json = $this->api('GET', $this->create('/api/categories', ['name' => 'Walks', 'icon' => 'directions_walk']));
         self::assertSame('directions_walk', $json['icon']);
@@ -43,7 +43,7 @@ class CategoryTagApiTest extends ApiTestCase
 
             $json = $this->api('POST', $collection, ['name' => 'Beach']);
             self::assertResponseStatusCodeSame(422, $collection);
-            self::assertSame('name', $json['violations'][0]['propertyPath'] ?? null);
+            self::assertSame('name', self::at($json, 'violations', 0, 'propertyPath'));
 
             // Another user may have the same name
             $this->create($collection, ['name' => 'Beach'], as: 'admin');

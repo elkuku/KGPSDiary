@@ -24,12 +24,14 @@ class TagRepository extends ServiceEntityRepository
      */
     public function findByOwner(User $owner): array
     {
-        /* @var list<Tag> */
-        return $this->createQueryBuilder('e')
+        /** @var list<Tag> $tags */
+        $tags = $this->createQueryBuilder('e')
             ->where('e.owner = :owner')
             ->setParameter('owner', $owner)
             ->orderBy('e.name', \SortDirection::Ascending)
             ->getQuery()
             ->getResult();
+
+        return $tags;
     }
 }

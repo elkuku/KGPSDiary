@@ -12,6 +12,7 @@ use App\Entity\User;
 use App\Entity\Waypoint;
 use App\Repository\UserRepository;
 use App\Repository\WaypointRepository;
+use App\Tests\JsonAccess;
 use App\Tests\Photo\TestImages;
 use Doctrine\ORM\EntityManagerInterface;
 use Symfony\Bundle\FrameworkBundle\KernelBrowser;
@@ -25,6 +26,8 @@ use Symfony\Component\Filesystem\Filesystem;
  */
 class WaypointControllerTest extends WebTestCase
 {
+    use JsonAccess;
+
     private KernelBrowser $client;
 
     protected function setUp(): void
@@ -302,7 +305,7 @@ class WaypointControllerTest extends WebTestCase
         $this->client->request('GET', '/map/tracks.geojson');
         $json = \json_decode((string) $this->client->getResponse()->getContent(), true, flags: \JSON_THROW_ON_ERROR);
         self::assertIsArray($json);
-        self::assertEquals([[-78.5, 0.0], [-78.5, 0.01]], $json['features'][0]['geometry']['coordinates'] ?? null);
+        self::assertEquals([[-78.5, 0.0], [-78.5, 0.01]], self::at($json, 'features', 0, 'geometry', 'coordinates'));
         self::assertCount(1, (array) $json['features']);
 
         $this->client->submit($crawler->selectButton('Delete')->form());

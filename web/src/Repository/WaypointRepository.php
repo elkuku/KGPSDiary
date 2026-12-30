@@ -26,8 +26,8 @@ class WaypointRepository extends ServiceEntityRepository
      */
     public function findByOwnerNewestFirst(User $owner): array
     {
-        /* @var list<Waypoint> */
-        return $this->createQueryBuilder('w')
+        /** @var list<Waypoint> $waypoints */
+        $waypoints = $this->createQueryBuilder('w')
             ->addSelect('c', 't', 'p')
             ->leftJoin('w.category', 'c')
             ->leftJoin('w.tags', 't')
@@ -38,6 +38,8 @@ class WaypointRepository extends ServiceEntityRepository
             ->addOrderBy('w.id', \SortDirection::Descending)
             ->getQuery()
             ->getResult();
+
+        return $waypoints;
     }
 
     /**

@@ -62,7 +62,7 @@ final class TrackGeometry
 
         foreach ($points as $point) {
             if (self::isPoint($point)) {
-                $normalized[] = [\round((float) $point[0], 6), \round((float) $point[1], 6), (int) $point[2]];
+                $normalized[] = [\round((float) $point[0], 6), \round((float) $point[1], 6), $point[2]];
             }
         }
 

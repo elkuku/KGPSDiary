@@ -53,7 +53,7 @@ final class BboxFilter implements FilterInterface
     {
         $parts = \explode(',', $value);
 
-        if (4 !== \count($parts) || \array_filter($parts, static fn (string $part): bool => !\is_numeric(\trim($part)))) {
+        if (4 !== \count($parts) || !\array_all($parts, static fn (string $part): bool => \is_numeric(\trim($part)))) {
             throw new InvalidArgumentException('bbox must be minLongitude,minLatitude,maxLongitude,maxLatitude.');
         }
 

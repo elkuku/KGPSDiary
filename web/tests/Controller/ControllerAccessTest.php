@@ -22,7 +22,7 @@ class ControllerAccessTest extends ControllerBaseTest
         ];
 
     /**
-     * @var array<string, array<string, array<string, int>>>
+     * @var array<string, array<string, array<string, int|string>>>
      */
     #[\Override]
     protected array $exceptions

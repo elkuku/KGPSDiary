@@ -24,12 +24,14 @@ class CategoryRepository extends ServiceEntityRepository
      */
     public function findByOwner(User $owner): array
     {
-        /* @var list<Category> */
-        return $this->createQueryBuilder('e')
+        /** @var list<Category> $categories */
+        $categories = $this->createQueryBuilder('e')
             ->where('e.owner = :owner')
             ->setParameter('owner', $owner)
             ->orderBy('e.name', \SortDirection::Ascending)
             ->getQuery()
             ->getResult();
+
+        return $categories;
     }
 }

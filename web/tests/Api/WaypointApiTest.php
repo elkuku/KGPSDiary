@@ -45,7 +45,7 @@ class WaypointApiTest extends ApiTestCase
         self::assertSame('Monuments', $json['category']['name']);
         self::assertSame('#ff8800', $json['category']['color']);
         self::assertIsArray($json['tags']);
-        self::assertSame('Ecuador', $json['tags'][0]['name'] ?? null);
+        self::assertSame('Ecuador', self::at($json, 'tags', 0, 'name'));
         self::assertArrayHasKey('createdAt', $json);
         self::assertArrayHasKey('updatedAt', $json);
         self::assertArrayNotHasKey('owner', $json);

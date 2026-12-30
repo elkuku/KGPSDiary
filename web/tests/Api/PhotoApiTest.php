@@ -30,7 +30,7 @@ class PhotoApiTest extends ApiTestCase
         $read = $this->api('GET', $waypoint);
         self::assertIsArray($read['photos']);
         self::assertCount(1, $read['photos']);
-        self::assertSame($json['url'], $read['photos'][0]['url'] ?? null);
+        self::assertSame($json['url'], self::at($read, 'photos', 0, 'url'));
         // The waypoint changed, for clients that sync with updatedSince
         self::assertGreaterThan($updatedAt, $read['updatedAt']);
     }
@@ -40,19 +40,19 @@ class PhotoApiTest extends ApiTestCase
         $waypoint = $this->create('/api/waypoints', ['title' => 'A', 'latitude' => 0, 'longitude' => 0]);
         $photo = $this->upload($waypoint, TestImages::jpeg(800, 600));
 
-        $this->client->request('GET', (string) $photo['thumbnailUrl'], server: $this->auth('user'));
+        $this->client->request('GET', self::textAt($photo, 'thumbnailUrl'), server: $this->auth('user'));
         self::assertResponseIsSuccessful();
         self::assertResponseHeaderSame('Content-Type', 'image/jpeg');
         self::assertSame([400, 300], \array_slice((array) \getimagesizefromstring($this->client->getInternalResponse()->getContent()), 0, 2));
         self::assertStringContainsString('private', (string) $this->client->getResponse()->headers->get('Cache-Control'));
 
-        $this->client->request('GET', (string) $photo['url'], server: $this->auth('user'));
+        $this->client->request('GET', self::textAt($photo, 'url'), server: $this->auth('user'));
         self::assertResponseIsSuccessful();
 
-        $this->client->request('GET', (string) $photo['url'], server: $this->auth('admin'));
+        $this->client->request('GET', self::textAt($photo, 'url'), server: $this->auth('admin'));
         self::assertResponseStatusCodeSame(404);
 
-        $this->client->request('GET', (string) $photo['url']);
+        $this->client->request('GET', self::textAt($photo, 'url'));
         self::assertResponseStatusCodeSame(401);
     }
 
@@ -90,15 +90,15 @@ class PhotoApiTest extends ApiTestCase
     {
         $waypoint = $this->create('/api/waypoints', ['title' => 'A', 'latitude' => 0, 'longitude' => 0]);
         $photo = $this->upload($waypoint, TestImages::jpeg(100, 100));
-        $files = $this->files((int) $photo['id']);
+        $files = $this->files((int) self::textAt($photo, 'id'));
 
-        $this->api('DELETE', '/api/photos/'.$photo['id'], as: 'admin');
+        $this->api('DELETE', '/api/photos/'.self::textAt($photo, 'id'), as: 'admin');
         self::assertResponseStatusCodeSame(404);
 
         $updatedAt = $this->api('GET', $waypoint)['updatedAt'];
         \sleep(1);
 
-        $this->api('DELETE', '/api/photos/'.$photo['id']);
+        $this->api('DELETE', '/api/photos/'.self::textAt($photo, 'id'));
         self::assertResponseStatusCodeSame(204);
         self::assertGreaterThan($updatedAt, $this->api('GET', $waypoint)['updatedAt']);
 
@@ -112,7 +112,7 @@ class PhotoApiTest extends ApiTestCase
     {
         $waypoint = $this->create('/api/waypoints', ['title' => 'A', 'latitude' => 0, 'longitude' => 0]);
         $photo = $this->upload($waypoint, TestImages::jpeg(100, 100));
-        $files = $this->files((int) $photo['id']);
+        $files = $this->files((int) self::textAt($photo, 'id'));
         self::assertFileExists($files[0]);
 
         $this->api('DELETE', $waypoint);
@@ -133,8 +133,10 @@ class PhotoApiTest extends ApiTestCase
         $json = \json_decode((string) $this->client->getResponse()->getContent(), true, flags: \JSON_THROW_ON_ERROR);
         self::assertIsArray($json);
 
-        /* @var array<string, mixed> $json */
-        return $json;
+        /** @var array<string, mixed> $answer */
+        $answer = $json;
+
+        return $answer;
     }
 
     private function uploaded(string $file): UploadedFile

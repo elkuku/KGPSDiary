@@ -32,7 +32,9 @@ class CategorySymbolsTest extends TestCase
         }
 
         $app = [];
-        foreach (\glob($drawables.'/sym_*.xml') ?: [] as $file) {
+        $files = \glob($drawables.'/sym_*.xml');
+        self::assertIsArray($files);
+        foreach ($files as $file) {
             \preg_match('/android:pathData="([^"]+)"/', (string) \file_get_contents($file), $match);
             $app[\substr(\basename($file, '.xml'), 4)] = $match[1] ?? '';
         }

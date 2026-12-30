@@ -10,6 +10,7 @@ use App\Entity\Waypoint;
 use App\Photo\PhotoRejectedException;
 use App\Photo\PhotoUploader;
 use App\Security\Voter\OwnerVoter;
+use Symfony\Component\HttpFoundation\File\UploadedFile;
 use Symfony\Component\HttpFoundation\JsonResponse;
 use Symfony\Component\HttpFoundation\Request;
 use Symfony\Component\HttpFoundation\Response;
@@ -28,7 +29,8 @@ final class UploadPhoto extends BaseController
     public function __invoke(Request $request, Waypoint $waypoint, PhotoUploader $uploader): JsonResponse
     {
         try {
-            $photo = $uploader->add($waypoint, $request->files->get('file'));
+            $file = $request->files->get('file');
+            $photo = $uploader->add($waypoint, $file instanceof UploadedFile ? $file : null);
         } catch (PhotoRejectedException $photoRejectedException) {
             return new JsonResponse(
                 [

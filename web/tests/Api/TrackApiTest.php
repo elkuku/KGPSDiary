@@ -47,8 +47,8 @@ class TrackApiTest extends ApiTestCase
 
         self::assertResponseStatusCodeSame(422);
         self::assertIsArray($json['violations']);
-        self::assertSame('points', $json['violations'][0]['propertyPath'] ?? null);
-        self::assertSame($message, $json['violations'][0]['message'] ?? null);
+        self::assertSame('points', self::at($json, 'violations', 0, 'propertyPath'));
+        self::assertSame($message, self::at($json, 'violations', 0, 'message'));
     }
 
     /**

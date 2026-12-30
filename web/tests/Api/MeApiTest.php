@@ -111,8 +111,10 @@ class MeApiTest extends WebTestCase
         $json = \json_decode((string) $this->client->getResponse()->getContent(), true, flags: \JSON_THROW_ON_ERROR);
         self::assertIsArray($json);
 
-        /* @var array<string, mixed> $json */
-        return $json;
+        /** @var array<string, mixed> $answer */
+        $answer = $json;
+
+        return $answer;
     }
 
     private function users(): UserRepository

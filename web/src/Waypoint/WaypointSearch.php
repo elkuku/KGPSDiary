@@ -22,7 +22,7 @@ final class WaypointSearch
      */
     public static function filter(iterable $waypoints, string $query): array
     {
-        $words = \array_values(\array_filter(\explode(' ', self::searchable($query))));
+        $words = \array_values(\array_filter(\explode(' ', self::searchable($query)), static fn (string $word): bool => '' !== $word));
         $found = [];
 
         foreach ($waypoints as $waypoint) {

@@ -1,5 +1,7 @@
 <?php
 
+declare(strict_types=1);
+
 namespace App\Controller;
 
 use App\Enum\UserRole;
@@ -21,7 +23,10 @@ class ProfileController extends BaseController
         $form->handleRequest($request);
 
         if ($form->isSubmitted() && $form->isValid()) {
-            $user->setParams($form->getData());
+            $user->setParams(\array_map(
+                static fn (mixed $value): string => \is_string($value) ? $value : '',
+                (array) $form->getData()
+            ));
 
             $entityManager->flush();
 
