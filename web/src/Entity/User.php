@@ -36,10 +36,10 @@ class User implements UserInterface
     private UserRole $role = UserRole::USER;
 
     /**
-     * @var array<string>
+     * @var array<string>|null
      */
     #[Column(type: Types::JSON, nullable: true)]
-    private array $params = [];
+    private ?array $params = [];
 
     #[Column(length: 100, nullable: true)]
     private ?string $googleId = null;
@@ -86,14 +86,12 @@ class User implements UserInterface
      */
     public function getParams(): array
     {
-        return $this->params;
+        return $this->params ?? [];
     }
 
     public function getParam(string $name): string
     {
-        return \array_key_exists($name, $this->params)
-            ? $this->params[$name]
-            : '';
+        return $this->params[$name] ?? '';
     }
 
     /**
